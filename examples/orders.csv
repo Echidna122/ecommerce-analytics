@@ -1,0 +1,3 @@
+order_id,purchased,promise_days,distance_km,freight,gmv,units,seller_count,grams,volume,interstate,state,category
+demo-A,2018-06-04 11:00:00,8,945,24.5,155,2,1,1500,6800,1,RJ,bed_bath_table
+demo-B,2018-06-04 15:30:00,21,42,10,49,1,1,450,1024,0,SP,books_general_interest

@@ -1,0 +1,18 @@
+{
+  "source_counts": {
+    "customers": 99441,
+    "geolocation": 1000163,
+    "items": 112650,
+    "payments": 103886,
+    "reviews": 99224,
+    "orders": 99441,
+    "products": 32951,
+    "sellers": 3095,
+    "translations": 71
+  },
+  "orders": 96470,
+  "late": 6534,
+  "gmv": 13220248.93,
+  "buyers": 93350,
+  "excluded": 2971
+}

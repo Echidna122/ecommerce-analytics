@@ -1,0 +1,28 @@
+{
+  "selected": "Logistic regression",
+  "counts": {
+    "train": 50564,
+    "validation": 13711,
+    "test": 18603
+  },
+  "excluded": 13592,
+  "features": [
+    "promise_days",
+    "distance_km",
+    "km_per_day",
+    "freight",
+    "gmv",
+    "freight_share",
+    "units",
+    "seller_count",
+    "grams",
+    "volume",
+    "interstate",
+    "month",
+    "weekday",
+    "hour",
+    "state",
+    "category"
+  ],
+  "seed": 42
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "47772b84174581c483b6",
+  "position": {
+    "x": 20,
+    "y": 10,
+    "width": 1240,
+    "height": 325,
+    "z": 0,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Capacity"
+                    }
+                  },
+                  "Property": "reach"
+                }
+              },
+              "queryRef": "Capacity.reach",
+              "nativeQueryRef": "reach"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Capacity"
+                    }
+                  },
+                  "Property": "Precision at capacity"
+                }
+              },
+              "queryRef": "Capacity.Precision at capacity",
+              "nativeQueryRef": "Precision at capacity"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Capacity"
+                    }
+                  },
+                  "Property": "Recall at capacity"
+                }
+              },
+              "queryRef": "Capacity.Recall at capacity",
+              "nativeQueryRef": "Recall at capacity"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Precision and recall by share of test orders reviewed'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

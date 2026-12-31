@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olist · Delivery analytics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#162f37;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:#122d34;color:white}header>div,main,footer{max-width:1290px;padding:0 4%;margin:auto}
+header>div,.row,.toolbar,nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.row,.toolbar{justify-content:space-between}
+header>div{min-height:76px;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:18px;letter-spacing:-.4px}
+.brand svg{color:#8fe3c7}.brand span{font-weight:400;color:#c0d1cf}
+nav{gap:4px}button,select{font:inherit;cursor:pointer;padding:9px 14px;border-radius:8px;border:1px solid #cfd9d6;background:white;color:inherit}
+nav button{border:0;background:none;color:#cbe0da;font-weight:600;font-size:14px}
+nav button[aria-current=true],nav button:hover{color:white;background:#31555a}
+main{padding-top:34px}h1,h2,p{margin:0}h1{font-size:clamp(29px,3vw,42px);line-height:1.2;letter-spacing:-1.5px;margin:5px 0 10px}
+h2{font-size:18px;letter-spacing:-.4px}p,small,footer,label{color:#50696e}small{font-size:13px}.kicker{color:#137668;font-weight:700;font-size:12px;letter-spacing:1.8px}
+.toolbar{gap:9px}.toolbar label{display:grid;gap:3px;font-size:12px;font-weight:600}.toolbar button{align-self:end}
+select,button{font-size:14px;color:#193b43}select{padding:9px 11px}button:hover{border-color:#008470}
+.kpis,.pair{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0 16px}
+.pair{grid-template-columns:1.7fr 1fr;margin:16px 0}.equal{grid-template-columns:1fr 1fr}
+.panel,.kpi{background:white;border-radius:14px;padding:22px;border:1px solid #dfe6e1;min-width:0}
+.kpi{padding:17px 20px}.kpi b{display:block;font-size:clamp(22px,2.4vw,34px);letter-spacing:-1px;margin:4px 0;font-variant-numeric:tabular-nums}
+.kpi:first-child{color:white;background:#125c54;border-color:#125c54}.kpi:first-child small{color:#d5efea}
+.note{background:#e0f0e9;color:#234942;border-left:4px solid #0d826b;border-radius:0 9px 9px 0;margin:16px 0;padding:14px 18px}
+.graph{margin-top:20px;width:100%;overflow:auto}.graph svg{width:100%;min-width:410px;display:block}
+.bar{display:grid;grid-template-columns:minmax(90px,32%) 1fr 62px;align-items:center;gap:10px;margin:14px 0;font-size:13px;font-weight:500}
+.bar>span{overflow-wrap:anywhere}.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.track{height:11px;background:#edf2ef;border-radius:4px;overflow:hidden}.track i{display:block;background:#168778;height:100%;border-radius:4px}
+.scroll{overflow:auto;margin-top:10px;max-height:395px}table{border-collapse:collapse;white-space:nowrap;width:100%;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:11px;border-bottom:1px solid #e6eae7}th{position:sticky;top:0;background:#f6f9f8;color:#486365;font-size:12px}
+td:first-child,th:first-child{text-align:left}tr:hover{background:#eff9f7}
+input{accent-color:#087a67;width:165px}output{font-weight:bold;color:#056654;font-size:17px}
+footer{padding-top:12px;padding-bottom:42px;font-size:13px}footer a{color:#15695e}.panel>p{margin-top:6px}.hidden,[hidden]{display:none!important}
+@media(max-width:920px){.kpis{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}header>div{padding-top:12px;padding-bottom:12px}.panel{padding:17px}nav button{padding:8px 10px}}
+@media(max-width:480px){.kpis{gap:8px}.kpi{padding:12px}.kpi b{font-size:21px}small{font-size:12px}.brand{font-size:16px}.toolbar{flex-wrap:wrap}.bar{font-size:12px}main{padding-top:24px}}
+</style></head>
+<body>
+<header><div>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.3"><path d="M18 2 32 10 32 26 18 34 4 26 4 10Z M4 10 18 18 32 10 M18 18V34 M11 6 25 14 25 21"/></svg>Olist <span>/ Delivery analytics</span></div>
+<nav aria-label="Analysis"><button data-page="0" aria-current="true">Operations</button><button data-page="1">Customers</button><button data-page="2">Delay risk</button></nav>
+</div></header>
+<main>
+<div class="row"><div><div class="kicker" id="kicker"></div><h1 id="heading"></h1><p id="intro"></p></div>
+<div class="toolbar">
+<label id="stateLabel">Destination<select id="state"><option value="">All states</option></select></label>
+<label id="yearLabel">Purchase year<select id="year"><option value="">All years</option><option>2018</option><option>2017</option><option>2016</option></select></label>
+<label id="riskLabel" hidden>Review capacity <output id="cap">10%</output><input aria-label="Share of orders to review" type="range" min="5" max="100" step="5" value="10" id="capacity"></label>
+<button id="export">↓ Export CSV</button>
+</div></div>
+<div id="cards" class="kpis" aria-live="polite"></div><div id="content"></div>
+</main>
+<footer>Olist · Brazil · Sep 2016 – Aug 2018 &nbsp; | &nbsp; Merchandise value excludes freight. A delivery is late after the promised calendar date. <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Dataset</a></footer>
+<script>
+const d=__DATA__;
+const $=id=>document.getElementById(id),num=v=>Number(v).toLocaleString('en-US',{maximumFractionDigits:0}),pct=v=>(v*100).toFixed(2)+'%',money=v=>'R$ '+num(v),compact=v=>v>=1e6?'R$ '+(v/1e6).toFixed(2)+'M':money(v);
+const sum=(rows,k)=>rows.reduce((s,r)=>s+r[k],0);
+let page=0,download=[];
+const panel=(title,sub,html)=>'<section class="panel"><h2>'+title+'</h2><p>'+sub+'</p>'+html+'</section>';
+const pair=(a,b,equal=false)=>'<div class="pair '+(equal?'equal':'')+'">'+a+b+'</div>';
+const note=t=>'<div class="note">'+t+'</div>';
+function cards(items){$('cards').innerHTML=items.map(([k,v,s])=>'<div class="kpi"><small>'+k+'</small><b>'+v+'</b><small>'+s+'</small></div>').join('')}
+function table(head,rows){return '<div class="scroll"><table><thead><tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function bars(items,format,color='#178275'){
+ const max=Math.max(...items.map(x=>x[1]),.0000001);
+ return items.map(([k,v])=>'<div class="bar"><span>'+k+'</span><div class="track"><i style="background:'+color+';width:'+(100*v/max)+'%"></i></div><b>'+format(v)+'</b></div>').join('')
+}
+function graph(rows,x,y,format,color='#08786b'){
+ if(!rows.length)return '<p>No observations.</p>';
+ let max=y==='recall'?1:Math.min(1,Math.ceil(Math.max(...rows.map(r=>r[y]),.01)*25)*.04);
+ let out='<div class="graph"><svg role="img" aria-label="Trend over selected range" viewBox="0 0 650 282" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="12" fill="#50696e">';
+ const X=i=>rows.length===1?340:72+i*550/(rows.length-1),Y=v=>236-214*v/max;
+ for(let j=0;j<=4;j++){let v=max*j/4;out+='<path stroke="#e2e9e6" d="M65 '+Y(v)+'H631"/><text x="54" y="'+(Y(v)+4)+'" text-anchor="end">'+format(v)+'</text>'}
+ const points=rows.map((r,i)=>X(i)+','+Y(r[y])).join(' ');
+ out+='<polygon points="'+X(0)+',236 '+points+' '+X(rows.length-1)+',236" fill="'+color+'" opacity=".08"/><polyline points="'+points+'" stroke-linejoin="round" fill="none" stroke="'+color+'" stroke-width="3.5"/>';
+ rows.forEach((r,i)=>{out+='<circle cx="'+X(i)+'" cy="'+Y(r[y])+'" r="4.2" stroke="white" stroke-width="1.5" fill="'+color+'"><title>'+r[x]+' · '+format(r[y])+'</title></circle>';
+ if(i%Math.ceil(rows.length/6)===0)out+='<text x="'+X(i)+'" y="262" text-anchor="middle">'+r[x]+'</text>'});
+ return out+'</svg></div>'
+}
+function group(rows,key){
+ let map=new Map();
+ for(let r of rows){if(!map.has(r[key]))map.set(r[key],[]);map.get(r[key]).push(r)}
+ return [...map].map(([k,list])=>({key:k,orders:sum(list,'orders'),gmv:sum(list,'gmv'),delays:sum(list,'delays'),rate:sum(list,'delays')/sum(list,'orders')}))
+}
+function operations(){
+ let rows=d.operations.filter(r=>(!$('state').value||r.state===$('state').value)&&r.period.startsWith($('year').value));
+ download=rows;
+ let n=sum(rows,'orders'),late=sum(rows,'delays'),sales=sum(rows,'gmv');
+ if(!n){cards([]);return note('No deliveries for these filters. Choose a different year or state.')}
+ cards([['Delivered orders',num(n),num(late)+' arrived late'],['Late delivery rate',pct(late/n),pct(1-late/n)+' on time'],['Merchandise value',compact(sales),money(sum(rows,'delayed_gmv'))+' on late orders'],['Mean transit time',(sum(rows,'days')/n).toFixed(1)+' days','Purchase to arrival']]);
+ let months=group(rows,'period'),states=group(rows,'state').sort((a,b)=>b.delays-a.delays);
+ let typical=months.filter(r=>r.orders>=100);let chart=pair(panel('Delay rate over time',typical.length?'Purchase months with at least 100 orders':'Low volume · all selected months',graph(typical.length?typical:months,'key','rate',v=>(100*v).toFixed(1)+'%')),panel('Late orders by state','Destination · ranked by count',bars(states.slice(0,8).map(r=>[r.key,r.delays]),num)));
+ let peak=months.filter(r=>r.orders>=100).sort((a,b)=>b.rate-a.rate)[0];
+ let info=peak?note('<b>'+peak.key+'</b> had the highest delay rate among selected months with at least 100 orders. '+num(peak.delays)+' of '+num(peak.orders)+' arrived late ('+pct(peak.rate)+').'):'';
+ const details=panel('Monthly performance','Recent months first. Export downloads the filtered month-by-state data.',table(['Month','Orders','GMV','Late orders','Late rate'],months.reverse().map(r=>[r.key,num(r.orders),money(r.gmv),num(r.delays),pct(r.rate)])));
+ return chart+info+details+pair(panel('Seller watchlist','All dates and states · single-seller orders · 100+ orders',table(['Seller','Orders','Late rate','Stars'],d.sellers.slice(0,10).map(r=>[r.seller,num(r.orders),pct(r.late_rate),r.rating.toFixed(2)]))),panel('Category watchlist','All dates and states · 200+ orders',table(['Category','Orders','Late rate'],d.categories.filter(r=>r.orders>=200&&r.category!=='mixed').sort((a,b)=>b.late_rate-a.late_rate).slice(0,10).map(r=>[r.category.replaceAll('_',' '),num(r.orders),pct(r.late_rate)]))),true)
+}
+function customers(){
+ download=d.segments;let n=sum(d.segments,'buyers'),repeat=sum(d.segments.filter(r=>r.segment.includes('repeat')),'buyers'),[on,late]=d.experience;
+ cards([['Unique buyers',num(n),'Across delivered orders'],['Repeat buyers',pct(repeat/n),num(repeat)+' purchased twice or more'],['On-time rating',on.rating.toFixed(2)+' / 5',num(on.reviewed)+' rated orders'],['Late rating',late.rating.toFixed(2)+' / 5',num(late.reviewed)+' rated orders']]);
+ let segments=panel('Customer segments','Recency, frequency and monetary value at 1 Sep 2018 · export these rows',table(['Segment','Buyers','Orders','GMV'],d.segments.map(r=>[r.segment,num(r.buyers),num(r.orders),money(r.gmv)])));
+ let reviews=panel('Low ratings','Share of rated orders with an average score of 2 or lower',bars([['On time',on.low_rating],['Late',late.low_rating]],pct,'#c1643e')+note('Delayed orders received lower ratings. Other factors may also contribute to the gap.'));
+ let groups=[...new Set(d.cohorts.map(r=>r.cohort))].reverse();
+ return pair(segments,reviews)+panel('Monthly repeat activity','Share of each cohort buying again in each month. A dash marks a month beyond the observation window.',table(['First purchase','Buyers','M1','M2','M3','M4','M5','M6'],groups.map(k=>{let m=d.cohorts.filter(r=>r.cohort===k);return [k,num(m[0].buyers),...[1,2,3,4,5,6].map(i=>m[i]?pct(m[i].retention):'—')]})))+note('Active means a purchase in the last 90 days. High-value new buyers made one recent purchase and rank in the top spending quintile. Later cohorts have less time to return.')
+}
+function risk(){
+ let k=+$('capacity').value,r=d.capacity.find(q=>q.reach===k),m=d.metrics.find(q=>q.split==='test'&&q.model===d.model.selected);
+ $('cap').textContent=k+'%';download=d.capacity.map(row=>({...row,selected:row.reach===k}));
+ cards([['Orders reviewed',num(r.flagged),'Of '+num(m.orders)+' held-out orders'],['Late orders found',num(r.caught),'Of '+num(m.delays)+' actual delays'],['Review precision',pct(r.precision),(r.precision/m.base_rate).toFixed(2)+'× random rate'],['Recall',pct(r.recall),money(r.delayed_gmv)+' in late orders']]);
+ return pair(panel('Delay capture by capacity','Horizontal axis shows the percentage of test orders reviewed. Export includes all capacity levels.',graph(d.capacity,'reach','recall',v=>Math.round(v*100)+'%')),panel(d.model.selected+' drivers','Mean absolute SHAP impact in log-odds · 2,000 test orders',bars(d.explanations.filter(r=>r.model===d.model.selected).slice(0,8).map(r=>[r.feature.replaceAll('_',' '),r.mean_abs_shap]),v=>v.toFixed(3))))+
+ note('<b>'+d.model.selected+'</b> scored highest on validation average precision. XGBoost ranked higher on the test period. This simulation keeps the original validation choice. Flagged order value measures exposure. Actual losses are unknown.')+
+ panel('Model comparison','Average precision (AP) measures ranking quality. A lower Brier score means smaller squared probability errors.',table(['Window','Model','Late rate','AP','ROC AUC','Brier','Top 10% lift'],d.metrics.map(r=>[r.split,r.model,pct(r.base_rate),r.average_precision.toFixed(4),r.roc_auc.toFixed(3),r.brier.toFixed(4),r.lift10.toFixed(2)+'×'])))
+}
+function render(){
+ $('stateLabel').hidden=$('yearLabel').hidden=page!==0;$('riskLabel').hidden=page!==2;
+ $('kicker').textContent=['BRAZIL  /  FULFILMENT','BUYER BEHAVIOUR  /  DELIVERED ORDERS','MODEL EVALUATION  /  JUN – AUG 2018'][page];
+ $('heading').textContent=['Delivery performance','Customers and reviews','Which orders need attention?'][page];
+ $('intro').textContent=['Track late orders and the value tied to them.','Compare purchase frequency, return patterns and satisfaction.','Adjust the review capacity to see how many late deliveries the team could identify.'][page];
+ $('content').innerHTML=[operations,customers,risk][page]();$('export').disabled=!download.length
+}
+for(let s of d.states.map(r=>r.state).sort())$('state').add(new Option(s,s));
+document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>{page=+btn.dataset.page;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b===btn?'true':'false'));render()});
+$('state').onchange=$('year').onchange=$('capacity').oninput=render;
+$('export').onclick=()=>{let keys=Object.keys(download[0]);let csv=[keys,...download.map(r=>keys.map(k=>r[k]))].map(a=>a.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));link.download=['operations','segments','capacity'][page]+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),500)};
+render()
+</script></body></html>

@@ -1,0 +1,33 @@
+feature,mean_abs_shap,model
+promise_days,0.39402873634241,Logistic regression
+state,0.36724929137756,Logistic regression
+km_per_day,0.26023024956736,Logistic regression
+category,0.15760835562906,Logistic regression
+interstate,0.14513314946147,Logistic regression
+distance_km,0.090797403370798,Logistic regression
+month,0.085154831369694,Logistic regression
+grams,0.047324677831371,Logistic regression
+units,0.037236130151071,Logistic regression
+freight_share,0.03538146451618,Logistic regression
+seller_count,0.027466148996206,Logistic regression
+gmv,0.026189521821113,Logistic regression
+hour,0.022864293583104,Logistic regression
+weekday,0.021187402863609,Logistic regression
+volume,0.011375178747223,Logistic regression
+freight,0.007605181923788,Logistic regression
+month,0.4687871336937,XGBoost
+promise_days,0.42028087377548,XGBoost
+state,0.25140738487244,XGBoost
+km_per_day,0.22714069485664,XGBoost
+grams,0.092516221106052,XGBoost
+freight,0.066226460039616,XGBoost
+category,0.065915063023567,XGBoost
+distance_km,0.049260087311268,XGBoost
+volume,0.04593525454402,XGBoost
+hour,0.045929066836834,XGBoost
+weekday,0.041220985352993,XGBoost
+freight_share,0.034802969545126,XGBoost
+gmv,0.0343909971416,XGBoost
+units,0.031361158937216,XGBoost
+interstate,0.023534994572401,XGBoost
+seller_count,0.021824928000569,XGBoost

@@ -1,0 +1,22 @@
+# Customer records, order-level predictions, fitted models and credentials
+data/
+models/
+.venv/
+.env
+.env.*
+*.pem
+*.key
+*.duckdb*
+*.parquet
+*.zip
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.ruff_cache/
+.pytest_cache/
+.vscode/
+.DS_Store
+**/.pbi/
+*.pbix
+*.log
+*.tmp
